@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ChemSolver</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #38bdf8;
+    }
+
+    input {
+      padding: 10px;
+      width: 250px;
+      border-radius: 8px;
+      border: none;
+      margin: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: black;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      background: #1e293b;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .ads {
+      margin-top: 30px;
+      background: #111827;
+      padding: 15px;
+      border-radius: 10px;
+      color: #aaa;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>⚗️ ChemSolver</h1>
+  <p>Enter a chemical equation:</p>
+
+  <input type="text" id="eq" placeholder="H2 + O2">
+  <br>
+  <button onclick="solve()">Solve</button>
+
+  <div id="result"></div>
+
+  <!-- مكان الإعلان -->
+  <div class="ads">
+    Ads will appear here later
+  </div>
+
+  <script>
+    const reactions = {
+  "h2+o2": {
+    equation: "2H2 + O2 → 2H2O",
+    temperature: "300°C",
+    pressure: "1 atm",
+    catalyst: "None",
+    note: "Combustion of hydrogen"
+  },
+
+  "n2+h2": {
+    equation: "N2 + 3H2 → 2NH3",
+    temperature: "450°C",
+    pressure: "200 atm",
+    catalyst: "Fe (Iron)",
+    note: "Haber process (ammonia production)"
+  },
+
+  "ch4+o2": {
+    equation: "CH4 + 2O2 → CO2 + 2H2O",
+    temperature: "Ignition temperature (~500°C)",
+    pressure: "1 atm",
+    catalyst: "None",
+    note: "Methane combustion"
+  },
+
+  "c+o2": {
+    equation: "C + O2 → CO2",
+    temperature: "High temperature",
+    pressure: "1 atm",
+    catalyst: "None",
+    note: "Carbon combustion"
+  },
+
+  "na+cl2": {
+    equation: "2Na + Cl2 → 2NaCl",
+    temperature: "Room temperature",
+    pressure: "1 atm",
+    catalyst: "None",
+    note: "Sodium chloride formation"
+  },
+
+  "fe+o2": {
+    equation: "4Fe + 3O2 → 2Fe2O3",
+    temperature: "High temperature",
+    pressure: "1 atm",
+    catalyst: "Moist air",
+    note: "Rust formation"
+  },
+
+  "ca+o2": {
+    equation: "2Ca + O2 → 2CaO",
+    temperature: "High temperature",
+    pressure: "1 atm",
+    catalyst: "None",
+    note: "Calcium oxide formation"
+  }
+};
+
+    function normalize(str) {
+      return str.replace(/\s+/g, "").toLowerCase();
+    }
+
+    function solve() {
+      let input = normalize(document.getElementById("eq").value);
+
+      if (reactions[input]) {
+        let r = reactions[input];
+
+        document.getElementById("result").innerHTML = `
+          <h3>Result:</h3>
+          <p><b>Equation:</b> ${r.equation}</p>
+          <p><b>Temperature:</b> ${r.temperature}</p>
+          <p><b>Pressure:</b> ${r.pressure}</p>
+          <p><b>Catalyst:</b> ${r.catalyst}</p>
+          <p><b>Note:</b> ${r.note}</p>
+        `;
+      } else {
+        document.getElementById("result").innerHTML = "❌ Reaction not found";
+      }
+    }
+  </script>
+
+</body>
+</html>
